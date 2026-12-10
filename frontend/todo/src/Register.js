@@ -43,7 +43,7 @@ function Register()
 
             <form onSubmit={handleRegister} className="abc">
 
-                <h2>Student Registration</h2>
+                <h2>Registration</h2>
 
                 <input
                     type="text"

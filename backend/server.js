@@ -5,15 +5,14 @@ const cors = require("cors");
 const Task = require("./Models/Task");
 const User = require("./Models/User");
 const bcrypt = require("bcryptjs");
+const { redisClient, connectRedis } = require("./config/redis");
 const app = express()
 app.use(cors());
 app.use(express.json());
 mongoose.connect(process.env.MONGO_URI).then(() =>console.log("Database connection ")).catch((err)=>console.log("Database error",err));
-
 app.post("/register", async (req, res) => {
     try {
         const { name, email, password } = req.body;
-
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -21,7 +20,6 @@ app.post("/register", async (req, res) => {
                 message: "Email Already Registered"
             });
         }
-
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = new User({
@@ -52,33 +50,23 @@ app.post("/login", async (req, res) =>
     try
     {
         const { email, password } = req.body;
-
-        // Step 1: Find user using email
         const existingUser = await User.findOne({ email });
-
-        // Step 2: Check whether user exists
         if (!existingUser)
         {
             return res.status(401).json({
                 message: "Invalid Email or Password"
             });
         }
-
-        // Step 3: Compare entered password with hashed password
         const isMatch = await bcrypt.compare(
             password,
             existingUser.password
         );
-
-        // Step 4: Check password result
         if (!isMatch)
         {
             return res.status(401).json({
                 message: "Invalid Email or Password"
             });
         }
-
-        // Step 5: Login successful
         res.status(200).json({
             message: "Login Successful",
             name: existingUser.name
@@ -87,7 +75,6 @@ app.post("/login", async (req, res) =>
     catch (err)
     {
         console.log("Login Error:", err);
-
         res.status(500).json({
             message: "Login Failed"
         });

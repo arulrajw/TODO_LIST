@@ -112,14 +112,14 @@ const updateTaskStatus = async (_id, status) => {
     <div className="App">
           <h1>TODO LIST</h1>
           <div className='nav'>
-            <Link to="/" className='main'>Home</Link>
+          <Link to="/main/Home" className='main'>Home</Link>
           <Link to="/main/AddTask" className='addtsk'>Add Task</Link>
           <Link to="/main/TaskManager" className='tskmgr'>Task Manager</Link>
           <Link to="/main/EditTask" className='edittsk'>Edit Task</Link>
           <Link to="/main/Search" className='search'>Search</Link>
           </div>
           <Routes> 
-            <Route path="/" element={<Home Tasks={Tasks}/>}/>
+            <Route path="/Home" element={<Home Tasks={Tasks}/>}/>
             <Route path="/AddTask" element={<AddTask addtask={addtask}/>}/>
             <Route path="/TaskManager" element={<TaskManager Tasks={Tasks} updateTaskStatus={updateTaskStatus}/>}/>
             <Route path="/EditTask" element={<EditTask Tasks={Tasks} updatedTask={updatetask} deleteTask={deleteTask}/>}/>

@@ -28,9 +28,7 @@ function Login()
 
             setEmail("");
             setPassword("");
-
-            // Navigate to Main.js
-            navigate("/main"); 
+            navigate("/main/Home"); 
         }
         catch (err)
         {
@@ -42,11 +40,11 @@ function Login()
     };
 
     return (
-        <div className="auth-container">
+          <div className="auth-container">
 
             <form onSubmit={handleLogin} className="abc">
 
-                <h2>Student Login</h2>
+                <h2>Login</h2>
 
                 <input
                     type="email"
@@ -75,6 +73,7 @@ function Login()
             </form>
 
         </div>
+        
     );
 }
 
